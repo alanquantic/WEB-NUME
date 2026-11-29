@@ -32,11 +32,16 @@ import {
   getGuiaBySlug,
   getGuiaSlugs,
   getPersonalCategoria,
+  getPersonalDescripcion,
   getPersonalEntryBySlug,
   getPersonalSlugs
 } from '@/lib/personales/data'
 import type { PersonalCategoriaKey } from '@/lib/personales/routes'
-import { getSignificadoEntry, getSignificadoParams } from '@/lib/significados/data'
+import {
+  getSignificadoDescripcion,
+  getSignificadoEntry,
+  getSignificadoParams
+} from '@/lib/significados/data'
 import { parseSignificadoSlug, significadoPath } from '@/lib/significados/routes'
 
 // Categorías exclusivas para miembros: se envía solo un preview al cliente y
@@ -73,7 +78,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (result) {
     return {
       title: result.entry.titulo,
-      description: result.entry.subtitulo || result.categoria.descripcion
+      description: getPersonalDescripcion(
+        result.categoria,
+        result.entry,
+        GATED_CATEGORIES.has(result.categoria.key) ? PREVIEW_BLOCKS : undefined
+      )
     }
   }
 
@@ -121,7 +130,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (significado) {
     const path = significadoPath(significado.concepto.slug, significado.numero.numero)
     const title = `${significado.concepto.nombre} · Número ${significado.numero.numero}`
-    const description = significado.concepto.subtitulo
+    const description = getSignificadoDescripcion(significado.concepto, significado.numero)
     return {
       title,
       description,

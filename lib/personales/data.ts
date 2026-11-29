@@ -11,6 +11,7 @@ import numeroPersonalData from '@/components/jsons/personales/numero-personal.js
 import semanaData from '@/components/jsons/personales/semana.json'
 
 import type { PersonalCategoriaKey } from '@/lib/personales/routes'
+import { contarRepeticiones, descripcionPropia, frasesDe } from '@/lib/seo/descripcion'
 
 // Bloques generados por "API NUME/scripts/convert-personales.cjs" a partir del
 // contenido Elementor del sitio WordPress original. El HTML viene ya limpio
@@ -130,6 +131,31 @@ export function getPersonalCategoria(key: PersonalCategoriaKey): PersonalCategor
 
 export function getPersonalEntryBySlug(slug: string) {
   return ENTRIES_BY_SLUG.get(slug) ?? null
+}
+
+function frasesDeEntrada(entry: PersonalNumero, maxBloques?: number): string[] {
+  // Los bloques "laura" explican el concepto y son iguales en todos los números.
+  return entry.bloques
+    .slice(0, maxBloques)
+    .flatMap((bloque) => (bloque.tipo === 'html' ? frasesDe(bloque.html) : []))
+}
+
+/**
+ * Descripción para metadata: el subtítulo del origen o, si no tiene, el título
+ * con el texto propio del número. `maxBloques` limita el texto al adelanto
+ * público en las categorías para miembros.
+ */
+export function getPersonalDescripcion(
+  categoria: PersonalCategoria,
+  entry: PersonalNumero,
+  maxBloques?: number
+): string {
+  const subtitulo = entry.subtitulo.trim()
+  if (subtitulo) return subtitulo
+  const repeticiones = contarRepeticiones(
+    categoria.numeros.map((item) => frasesDeEntrada(item, maxBloques))
+  )
+  return descripcionPropia(entry.titulo, frasesDeEntrada(entry, maxBloques), repeticiones)
 }
 
 export function getPersonalSlugs(): string[] {

@@ -1,7 +1,7 @@
 import { SignificadoConceptoView } from '@/components/content/significado-concepto-view'
 import { JsonLd } from '@/components/seo/json-ld'
 import { breadcrumbJsonLd, webPageJsonLd } from '@/lib/seo'
-import type { getSignificadoEntry } from '@/lib/significados/data'
+import { getSignificadoDescripcion, type getSignificadoEntry } from '@/lib/significados/data'
 import { significadoPath } from '@/lib/significados/routes'
 
 type SignificadoEntry = NonNullable<ReturnType<typeof getSignificadoEntry>>
@@ -17,7 +17,7 @@ export function SignificadoPage({ entry }: { entry: SignificadoEntry }) {
   ])
   const webpage = webPageJsonLd({
     title,
-    description: entry.concepto.subtitulo ?? title,
+    description: getSignificadoDescripcion(entry.concepto, entry.numero),
     path,
     speakableSelectors: ['h1', '[data-speakable]']
   })
