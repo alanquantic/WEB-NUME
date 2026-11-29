@@ -1,4 +1,5 @@
 import data from '@/components/jsons/significados/pinaculo.json'
+import { contarRepeticiones, descripcionPropia, frasesDe } from '@/lib/seo/descripcion'
 
 export type SignificadoBloque = {
   titulo?: string
@@ -45,6 +46,24 @@ export function getSignificadoEntry(slug: string, numero: string | number) {
   if (!entry) return null
 
   return { concepto, numero: entry }
+}
+
+function frasesDeNumero(numero: SignificadoNumero): string[] {
+  // Los párrafos describen el número; las listas ("Color: Rojo.") solo completan.
+  const texto = (tipo: SignificadoBloque['tipo']) =>
+    numero.bloques
+      .filter((bloque) => bloque.tipo === tipo)
+      .flatMap((bloque) => bloque.contenido.flatMap(frasesDe))
+  return [...texto('parrafos'), ...texto('lista')]
+}
+
+/** Descripción para metadata de un concepto × número, con su propio texto. */
+export function getSignificadoDescripcion(
+  concepto: SignificadoConcepto,
+  numero: SignificadoNumero
+): string {
+  const repeticiones = contarRepeticiones(concepto.numeros.map(frasesDeNumero))
+  return descripcionPropia(`${concepto.nombre} ${numero.numero}`, frasesDeNumero(numero), repeticiones)
 }
 
 export function getSignificadoParams() {
