@@ -37,7 +37,7 @@ describe('descripciones de las páginas', () => {
   it('todas tienen texto limpio y sin relleno', () => {
     for (const [slug, texto] of paginas) {
       expect(texto.trim().length, slug).toBeGreaterThan(20)
-      expect(texto, slug).not.toMatch(/lorem ipsum|gloriatur|accusam|\[one_half|<[a-z/]|&#?[a-z0-9]+;|undefined/i)
+      expect(texto, slug).not.toMatch(/lorem ipsum|gloriatur|accusam|\[(?:one_half|toggle)|<[a-z/]|&#?[a-z0-9]+;|undefined/i)
     }
   })
 

@@ -98,6 +98,6 @@ function getRepetidas() {
 export function getLegadoDescripcion(pagina: LegadoPagina): string {
   const base = descripcionBase(pagina)
   const { bases, frases } = getRepetidas()
-  if (base && !bases.has(base) && !/lorem ipsum|\[\w+\]/i.test(base)) return base
+  if (base && !bases.has(base) && !/lorem ipsum|\[\w+[^\]]*\]/i.test(base)) return base
   return descripcionPropia(pagina.titulo, frasesDePagina(pagina), frases)
 }

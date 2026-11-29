@@ -64,7 +64,7 @@ export function frasesDe(html: string): string[] {
         // Instrucciones de cálculo y listas de nombres: no describen la página.
         !/^(si al sumar|si es así|personalidades con|ejemplos de)\b/i.test(frase) &&
         // Entidades mal escritas ("qu&aeacute;") y códigos de WordPress ("[one_half]").
-        !/&[a-z]+;|\[\/?\w+\]/i.test(frase) &&
+        !/&[a-z]+;|\[\/?\w+[^\]]*\]/i.test(frase) &&
         // Fragmentos, rótulos en mayúsculas, direcciones y precios de avisos viejos.
         !/^[\p{Ll}\d]/u.test(frase) &&
         /\p{Ll}/u.test(frase.replace(/^\P{L}*\p{L}+/u, '')) &&
