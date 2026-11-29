@@ -10,7 +10,7 @@ import { getPostById, getPosts } from '@/lib/api/posts'
 import { getTags } from '@/lib/api/taxonomy'
 import { postPath } from '@/lib/blog/paths'
 import { getSamplePost } from '@/lib/blog/sample-posts'
-import { excerptFromHtml } from '@/lib/format'
+import { getArticuloDescripcion } from '@/lib/seo/descripcion-articulo'
 
 // Detalle de un post del blog servido en /{slug} (la API acepta id o slug).
 // Devuelve null si el post no existe, para que la ruta pueda responder 404.
@@ -30,7 +30,7 @@ async function fetchPost(slug: string): Promise<Post | 'forbidden' | null> {
 export async function getPostMetadata(slug: string): Promise<Metadata | null> {
   const post = await fetchPost(slug).catch(() => null)
   if (post && post !== 'forbidden') {
-    const description = excerptFromHtml(post.content_html, 155)
+    const description = getArticuloDescripcion(post.title, post.content_html)
     const path = postPath(post.slug)
     return {
       title: post.title,

@@ -9,7 +9,8 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "seo:redirects": "node scripts/seo/generate-redirects.mjs"
+    "seo:redirects": "node scripts/seo/generate-redirects.mjs",
+    "seo:articulos": "node --no-warnings scripts/seo/generar-articulos-repetidos.mjs"
   },
   "dependencies": {
     "@puckeditor/core": "^0.22.0",
