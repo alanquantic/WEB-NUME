@@ -43,6 +43,7 @@ function lineas(html: string): string[] {
       linea
         .replace(/[\p{Extended_Pictographic}​-‍️◊●•►▪]/gu, '')
         .replace(/[\s ]+/g, ' ')
+        .replace(/\s*·\s*/g, ' ')
         .replace(/ ([.,;:!?])/g, '$1')
         .trim()
     )
@@ -53,7 +54,8 @@ function lineas(html: string): string[] {
 export function frasesDe(html: string): string[] {
   return lineas(html)
     .flatMap((linea) => linea.split(/(?<=[.!?…][”"»)]?)\s+(?=[¿¡“"«(]?[A-ZÁÉÍÓÚÑ0-9])/u))
-    .map((frase) => frase.trim())
+    // Sin rótulos iniciales ("MISIÓN NÚMERO PERSONAL 2: La decisión…").
+    .map((frase) => frase.replace(/^[·\s]+|^(?=.{8,}?:)[\p{Lu}\d\s()/.,–-]+:\s+(?=[¿¡“"]?\p{Lu})/gu, '').replace(/·+$/, '').trim())
     .filter(
       (frase) =>
         frase.length >= MIN_FRASE &&
@@ -74,7 +76,7 @@ export function frasesDe(html: string): string[] {
 }
 
 /** Misma frase con otro número ("Alma 5" / "Alma 6") cuenta como repetida. */
-function huella(frase: string): string {
+export function huella(frase: string): string {
   return frase
     .toLowerCase()
     .normalize('NFD')
