@@ -6,7 +6,7 @@ import { postPath } from '@/lib/blog/paths'
 import { categoryPath } from '@/lib/categorias/paths'
 import { getBirthdateSlugs } from '@/lib/horoscopos/birthdate'
 import { getHoroscopoMesSlugs } from '@/lib/horoscopos/data'
-import { getLegadoSlugs } from '@/lib/legado/data'
+import { getLegadoBySlug, getLegadoSlugs, legadoEnPreparacion } from '@/lib/legado/data'
 import { getGuiaSlugs, getPersonalSlugs } from '@/lib/personales/data'
 import { SITE } from '@/lib/seo'
 import { getSignificadoParams } from '@/lib/significados/data'
@@ -107,7 +107,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const birthdateRoutes = getBirthdateSlugs().map((slug) => `/${slug}`)
 
-  const legadoRoutes = getLegadoSlugs().map((slug) => `/${slug}`)
+  // Las páginas sin texto propio salen con noindex: tampoco van aquí.
+  const legadoRoutes = getLegadoSlugs()
+    .filter((slug) => !legadoEnPreparacion(getLegadoBySlug(slug)!))
+    .map((slug) => `/${slug}`)
 
   // Una entrada por ruta: varias fuentes comparten slug (p. ej. una página
   // estática y un post del blog) y la misma URL salía repetida.

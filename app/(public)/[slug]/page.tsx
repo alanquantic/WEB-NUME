@@ -25,7 +25,8 @@ import {
   getLegadoBySlug,
   getLegadoDescripcion,
   getLegadoHermanas,
-  getLegadoSlugs
+  getLegadoSlugs,
+  legadoEnPreparacion
 } from '@/lib/legado/data'
 import {
   GUIA_META,
@@ -122,7 +123,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (legado) {
     return {
       title: legado.titulo,
-      description: getLegadoDescripcion(legado)
+      description: getLegadoDescripcion(legado),
+      ...(legadoEnPreparacion(legado) ? { robots: { index: false, follow: true } } : {})
     }
   }
 

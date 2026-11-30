@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-16T03:58:57.792Z",
+  "generatedAt": "2026-11-30T18:46:34.890Z",
   "counts": {
-    "redirect": 127,
+    "redirect": 131,
     "renombrar": 157,
-    "gone": 412,
+    "gone": 413,
     "membresia": 22,
-    "sinContenido": 69
+    "sinContenido": 66
   },
   "redirects": {
     "/significadodelosnumeros": "/significado-los-numeros/",
@@ -13,6 +13,7 @@
     "/calculadoras/compatibilidad": "/compatibilidad-numerologica/",
     "/numerologia-de-casas": "/numerologia-de-casas-el-poder-energetico-de-tu-direccion/",
     "/numerodelnombre": "/significado-de-tu-nombre/",
+    "/guia-pinaculo": "/como-calcular-los-numeros-de-tu-pinaculo-personal/",
     "/calculadoras/camino-de-vida": "/mi-camino-de-vida/",
     "/significadodeletras": "/significado-significado-de-letras/",
     "/numerodelamadurez": "/significado-numero-la-madurez/",
@@ -140,6 +141,8 @@
     "/significadodelosnumeros/subconsciente-positivo/1": "/significado-1-numerosubconscientepositivo/",
     "/significadodelosnumeros/pareja/1": "/significado-1-numeropareja/",
     "/suscripcion-numerologia-cotidiana": "/membresias/",
+    "/plantilla": "/pinaculo/",
+    "/significado-22-numerosombra": "/significado-numero-ls-sombra/",
     "/significadodelosnumeros/realizacion/9": "/significado-numerorealizacion-9/",
     "/significadodelosnumeros/realizacion/8": "/significado-numerorealizacion-8/",
     "/significadodelosnumeros/realizacion/7": "/significado-numerorealizacion-7/",
@@ -313,7 +316,8 @@
     "/productos/agenda-numerologica-2027": "https://tienda.numerologia-cotidiana.com/productos/agenda-numerologica-2027",
     "/product/agenda-numerologica-2026": "https://tienda.numerologia-cotidiana.com/productos/agenda-numerologica-2027",
     "/product/agenda-numerologica-2026-numerathum": "https://tienda.numerologia-cotidiana.com/productos/agenda-numerologica-2027",
-    "/categoria-producto/cursos-de-numerologia": "/curso-de-numerologia/"
+    "/categoria-producto/cursos-de-numerologia": "/curso-de-numerologia/",
+    "/ppv_document_tags/pdf": "/como-calcular-los-numeros-de-tu-pinaculo-personal/"
   },
   "gone": [
     "/2025-ano-universal-9",
@@ -339,7 +343,6 @@
     "/guia-numero-inconsiente",
     "/guia-numero-karma",
     "/guia-numero-personal",
-    "/guia-pinaculo",
     "/home",
     "/home-2",
     "/home-3",
@@ -351,7 +354,6 @@
     "/miembros-mayo-2026",
     "/newform",
     "/news",
-    "/plantilla",
     "/proyecciones-numerologicas-2025",
     "/reporte-abril-2026",
     "/reporte-agosto",
@@ -369,7 +371,6 @@
     "/significado-11-numerotriplicidad",
     "/significado-22-nombrekarma",
     "/significado-22-numeroreto",
-    "/significado-22-numerosombra",
     "/significado-22-numerosubconscientenegativo",
     "/significado-22-numerotriplicidad",
     "/significado-9-numeroreto",
@@ -789,6 +790,7 @@
     "/taylor-swift",
     "/terminos-y-condiciones-2",
     "/terminosycondiciones",
+    "/test-2",
     "/test55",
     "/tienda",
     "/tienda-de-numerologia",

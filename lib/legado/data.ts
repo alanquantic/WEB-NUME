@@ -50,6 +50,35 @@ export function getLegadoHermanas(pagina: LegadoPagina): LegadoPagina[] {
   return hermanas
 }
 
+/**
+ * Página sin texto propio todavía (el WordPress original solo tenía relleno). No
+ * se indexa ni va en el sitemap; al agregarle contenido vuelve a salir sola.
+ */
+export function legadoEnPreparacion(pagina: LegadoPagina): boolean {
+  return pagina.bloques.every((bloque) => bloque.tipo === 'titulo' || bloque.tipo === 'separador')
+}
+
+/** Contenido publicado más cercano al de una página en preparación. */
+export function getLegadoAlternativa(pagina: LegadoPagina): { path: string; titulo: string } {
+  const alma = /-alma-(\d+)$/.exec(pagina.slug)
+  if (alma) {
+    return {
+      path: `/destino-y-pruebas-de-las-personas-con-alma-${alma[1]}`,
+      titulo: `Destino y pruebas del Alma ${alma[1]}`
+    }
+  }
+  switch (pagina.slug) {
+    case 'numerologia-de-relaciones':
+      return { path: '/numerologia-de-pareja', titulo: 'Numerología de pareja' }
+    case 'numerologia-de-negocios':
+      return { path: '/como-volver-tu-negocio-un-exito', titulo: '¿Cómo volver tu negocio un éxito?' }
+    case 'numerologia-infantil':
+      return { path: '/los-ninos-numero-1', titulo: 'Los niños número 1' }
+    default:
+      return { path: '/significado-los-numeros', titulo: 'Significado de los números' }
+  }
+}
+
 /** Subtítulo del origen o arranque del primer bloque de texto. */
 function descripcionBase(pagina: LegadoPagina, maxLen = 155): string {
   if (pagina.subtitulo.trim()) return pagina.subtitulo.trim()

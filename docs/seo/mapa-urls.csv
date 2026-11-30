@@ -33,7 +33,7 @@ url_vieja,sitemap_viejo,accion,pagina_nueva_que_la_sirve,nota
 /numerologia-de-casas/,page-sitemap.xml,301,/numerologia-de-casas-el-poder-energetico-de-tu-direccion/,duplicado de otra URL vieja
 /significado-de-tu-nombre/,page-sitemap.xml,RENOMBRAR_RUTA,/numerodelnombre,/numerodelnombre pasa a servirse en /significado-de-tu-nombre/ y la ruta nueva hace 301 a la vieja
 /blog/,page-sitemap.xml,YA_COINCIDE,/blog,
-/guia-pinaculo/,page-sitemap.xml,SIN_CONTENIDO,,la página del WP está vacía o es técnica: 301 a algo cercano o 410
+/guia-pinaculo/,page-sitemap.xml,SIN_CONTENIDO,/como-calcular-los-numeros-de-tu-pinaculo-personal,con clics en Search Console (nov 2026): 301 a la guía del pináculo
 /mi-proposito-de-vida-22/,page-sitemap.xml,PAGINA_CREADA,/mi-proposito-de-vida-22,migrada del WP (components/jsons/legado)
 /mi-proposito-de-vida-11/,page-sitemap.xml,PAGINA_CREADA,/mi-proposito-de-vida-11,migrada del WP (components/jsons/legado)
 /mi-proposito-de-vida-9/,page-sitemap.xml,PAGINA_CREADA,/mi-proposito-de-vida-9,migrada del WP (components/jsons/legado)
@@ -658,7 +658,7 @@ url_vieja,sitemap_viejo,accion,pagina_nueva_que_la_sirve,nota
 /reto-2021/,page-sitemap.xml,PAGINA_CREADA,/reto-2021,migrada del WP (components/jsons/legado)
 /share-reto-2021/,page-sitemap.xml,SIN_CONTENIDO,,la página del WP está vacía o es técnica: 301 a algo cercano o 410
 /dashboard-reto-2021-dev/,page-sitemap.xml,SIN_CONTENIDO,,la página del WP está vacía o es técnica: 301 a algo cercano o 410
-/plantilla/,page-sitemap.xml,SIN_CONTENIDO,,la página del WP está vacía o es técnica: 301 a algo cercano o 410
+/plantilla/,page-sitemap.xml,SIN_CONTENIDO,/pinaculo,con clics en Search Console (nov 2026): 301 a la calculadora del pináculo
 /tienda-de-numerologia/,page-sitemap.xml,SIN_CONTENIDO,,la página del WP está vacía o es técnica: 301 a algo cercano o 410
 /tercer-nivel-certificacion-numerologia/,page-sitemap.xml,PAGINA_CREADA,/tercer-nivel-certificacion-numerologia,migrada del WP (components/jsons/legado)
 /segundo-nivel-certificacion-numerologia/,page-sitemap.xml,PAGINA_CREADA,/segundo-nivel-certificacion-numerologia,migrada del WP (components/jsons/legado)
@@ -797,7 +797,7 @@ url_vieja,sitemap_viejo,accion,pagina_nueva_que_la_sirve,nota
 /mi-esencia-numero-personal-9/,page-sitemap.xml,PAGINA_CREADA,/mi-esencia-numero-personal-9,migrada del WP (components/jsons/legado)
 /mi-esencia-numero-personal-11/,page-sitemap.xml,PAGINA_CREADA,/mi-esencia-numero-personal-11,migrada del WP (components/jsons/legado)
 /mi-esencia-numero-personal-22/,page-sitemap.xml,PAGINA_CREADA,/mi-esencia-numero-personal-22,migrada del WP (components/jsons/legado)
-/significado-22-numerosombra/,page-sitemap.xml,SIN_CONTENIDO,,la página del WP está vacía o es técnica: 301 a algo cercano o 410
+/significado-22-numerosombra/,page-sitemap.xml,SIN_CONTENIDO,/significado-numero-ls-sombra,con clics en Search Console (nov 2026): 301 al significado de la sombra
 /significado-9-numeroreto/,page-sitemap.xml,SIN_CONTENIDO,,la página del WP está vacía o es técnica: 301 a algo cercano o 410
 /significado-22-numeroreto/,page-sitemap.xml,SIN_CONTENIDO,,la página del WP está vacía o es técnica: 301 a algo cercano o 410
 /significado-11-numeroreto/,page-sitemap.xml,SIN_CONTENIDO,,la página del WP está vacía o es técnica: 301 a algo cercano o 410
@@ -853,7 +853,7 @@ url_vieja,sitemap_viejo,accion,pagina_nueva_que_la_sirve,nota
 /membership-login/password-reset-2/,page-sitemap.xml,MEMBRESIA,,página de cuenta/membresía del WP (excluida)
 /horoscopo-numerologico-para-2017-ano-1/,page-sitemap.xml,PAGINA_CREADA,/horoscopo-numerologico-para-2017-ano-1,migrada del WP (components/jsons/legado)
 /cacula-numero-nombre/,page-sitemap.xml,SIN_CONTENIDO,,la página del WP está vacía o es técnica: 301 a algo cercano o 410
-/test-2/,page-sitemap.xml,PAGINA_CREADA,/test-2,migrada del WP (components/jsons/legado)
+/test-2/,page-sitemap.xml,410,,página de prueba publicada por error; retirada en nov 2026
 /home/,page-sitemap.xml,SIN_CONTENIDO,,la página del WP está vacía o es técnica: 301 a algo cercano o 410
 /significado-semana-personal/,page-sitemap.xml,PAGINA_CREADA,/significado-semana-personal,migrada del WP (components/jsons/legado)
 /significado-ano-personal/,page-sitemap.xml,PAGINA_CREADA,/significado-ano-personal,migrada del WP (components/jsons/legado)
@@ -2534,3 +2534,4 @@ url_vieja,sitemap_viejo,accion,pagina_nueva_que_la_sirve,nota
 /product/agenda-numerologica-2026/,auditoria-2026-11,301,https://tienda.numerologia-cotidiana.com/productos/agenda-numerologica-2027,URL antigua con clics en Search Console que daba 404 (auditoría 2026-11)
 /product/agenda-numerologica-2026-numerathum/,auditoria-2026-11,301,https://tienda.numerologia-cotidiana.com/productos/agenda-numerologica-2027,URL antigua con clics en Search Console que daba 404 (auditoría 2026-11)
 /categoria-producto/cursos-de-numerologia/,auditoria-2026-11,301,/curso-de-numerologia/,URL antigua con clics en Search Console que daba 404 (auditoría 2026-11)
+/ppv_document_tags/pdf/,,301,/como-calcular-los-numeros-de-tu-pinaculo-personal,con clics en Search Console (nov 2026); buscaban el PDF del pináculo
