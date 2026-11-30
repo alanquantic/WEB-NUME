@@ -371,6 +371,57 @@ a {
     }
 }
 
+/* Barra de ofertas: la cinta son dos listas iguales que avanzan la mitad del
+   total, así el ciclo no tiene salto. Se detiene al pasar el cursor, al tocar y
+   al navegar con teclado; sin animaciones se desliza con el dedo. */
+.offer-bar-closed .offer-bar {
+    display: none;
+}
+
+.offer-marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent);
+}
+
+.offer-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: offer-marquee var(--offer-marquee-duration, 54s) linear infinite;
+}
+
+.offer-marquee:hover .offer-marquee-track,
+.offer-marquee:active .offer-marquee-track,
+.offer-marquee:focus-within .offer-marquee-track {
+    animation-play-state: paused;
+}
+
+.offer-marquee-list {
+    display: flex;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+@keyframes offer-marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .offer-marquee {
+        overflow-x: auto;
+    }
+    .offer-marquee-track {
+        animation: none;
+    }
+    .offer-marquee-list[aria-hidden] {
+        display: none;
+    }
+}
+
 .meaning {
     position: relative;
     isolation: isolate;
