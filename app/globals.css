@@ -390,9 +390,19 @@ a {
     animation: offer-marquee var(--offer-marquee-duration, 54s) linear infinite;
 }
 
-.offer-marquee:hover .offer-marquee-track,
-.offer-marquee:active .offer-marquee-track,
-.offer-marquee:focus-within .offer-marquee-track {
+/* En celular el :hover y el foco se quedan pegados después de tocar un enlace:
+   ahí solo se detiene mientras dura el toque. */
+@media (hover: hover) {
+    .offer-marquee:hover .offer-marquee-track {
+        animation-play-state: paused;
+    }
+}
+
+.offer-marquee:active .offer-marquee-track {
+    animation-play-state: paused;
+}
+
+.offer-marquee:has(:focus-visible) .offer-marquee-track {
     animation-play-state: paused;
 }
 
