@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { formatPrice, promoProductTypeLabel, type PromoProduct } from '@/lib/api/promo-products'
 import { apiRoute } from '@/lib/api/route-url'
+import { hidesPromotions } from '@/lib/promo/hidden-routes'
 import { safeHref } from '@/lib/safe-url'
 import { cn } from '@/lib/utils'
 
@@ -25,23 +26,22 @@ type ToastProduct = Pick<
 const FIRST_DELAY: [number, number] = [12_000, 25_000]
 const NEXT_DELAY: [number, number] = [45_000, 90_000]
 const VISIBLE_FOR = 9_000
+// Con la barra de ofertas arriba, el aviso baja el ritmo y en celular no sale.
+const OFFER_BAR_SLOWDOWN = 2
 // Si la persona cierra varios avisos en la misma sesión, dejamos de mostrarlos.
 const MAX_DISMISSALS = 3
 const DISMISS_KEY = 'nume_promo_dismissals'
 
-// Panel, login y flujos de cuenta no muestran promociones.
-const HIDDEN_PREFIXES = [
-  '/perfil',
-  '/admin',
-  '/login',
-  '/registro',
-  '/olvide-contrasena',
-  '/restablecer-contrasena',
-  '/verificar-correo'
-]
-
 function randomBetween([min, max]: [number, number]) {
   return min + Math.random() * (max - min)
+}
+
+function offerBarIsOn(): boolean {
+  return document.documentElement.dataset.offerBar === 'on'
+}
+
+function isSmallScreen(): boolean {
+  return window.matchMedia('(max-width: 639px)').matches
 }
 
 function readDismissals(): number {
@@ -62,7 +62,7 @@ function writeDismissals(value: number) {
 
 export function PromoProductToast() {
   const pathname = usePathname()
-  const hidden = HIDDEN_PREFIXES.some((prefix) => pathname?.startsWith(prefix))
+  const hidden = hidesPromotions(pathname)
 
   const [products, setProducts] = useState<ToastProduct[]>([])
   const [current, setCurrent] = useState<ToastProduct | null>(null)
@@ -91,6 +91,8 @@ export function PromoProductToast() {
     (range: [number, number]) => {
       if (scheduleRef.current) clearTimeout(scheduleRef.current)
       if (products.length === 0 || readDismissals() >= MAX_DISMISSALS) return
+      const barOn = offerBarIsOn()
+      if (barOn && isSmallScreen()) return
       scheduleRef.current = setTimeout(() => {
         const pool =
           products.length > 1
@@ -100,7 +102,7 @@ export function PromoProductToast() {
         lastIdRef.current = next.id
         setCurrent(next)
         setVisible(true)
-      }, randomBetween(range))
+      }, randomBetween(range) * (barOn ? OFFER_BAR_SLOWDOWN : 1))
     },
     [products]
   )
