@@ -4,7 +4,7 @@ import type { ReactNode } from 'react'
 
 import { Bloque } from '@/components/content/personal-page-view'
 import { ToolPage } from '@/components/content/tool-page'
-import type { LegadoPagina } from '@/lib/legado/data'
+import { getLegadoAlternativa, legadoEnPreparacion, type LegadoPagina } from '@/lib/legado/data'
 
 export function LegadoPageView({
   pagina,
@@ -16,6 +16,7 @@ export function LegadoPageView({
   hermanas: LegadoPagina[]
   children?: ReactNode
 }) {
+  const alternativa = legadoEnPreparacion(pagina) ? getLegadoAlternativa(pagina) : null
   return (
     <ToolPage
       wide
@@ -30,6 +31,20 @@ export function LegadoPageView({
             <Bloque key={index} bloque={bloque} />
           ))}
         </section>
+
+        {alternativa ? (
+          <section className="space-y-4 rounded-[2rem] border border-border/70 bg-card p-6 shadow-panel sm:p-8">
+            <p className="text-base leading-8 text-foreground/72">
+              Estamos preparando este contenido. Mientras tanto, puedes consultar:
+            </p>
+            <Link
+              href={alternativa.path as Route}
+              className="inline-flex min-h-11 items-center rounded-full bg-gradient-brand px-5 text-sm font-semibold text-white shadow-glow transition hover:opacity-90"
+            >
+              {alternativa.titulo}
+            </Link>
+          </section>
+        ) : null}
 
         {hermanas.length ? (
           <section className="space-y-4 rounded-[2rem] border border-border/70 bg-card p-6 shadow-panel sm:p-8">
