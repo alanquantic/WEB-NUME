@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { Suspense } from 'react'
 
 import { ConsentBanner } from '@/components/analytics/consent-banner'
 import { GoogleAnalytics } from '@/components/analytics/google-analytics'
@@ -72,9 +71,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={websiteJsonLd()} />
         <SessionBootstrap />
         <RouteTracker />
-        <Suspense fallback={null}>
-          <OfferBar />
-        </Suspense>
+        <OfferBar />
         <TopBar />
         <SiteHeader />
         <main>{children}</main>
