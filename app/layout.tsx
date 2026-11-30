@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Suspense } from 'react'
 
 import { ConsentBanner } from '@/components/analytics/consent-banner'
 import { GoogleAnalytics } from '@/components/analytics/google-analytics'
@@ -7,8 +8,10 @@ import { SessionBootstrap } from '@/components/auth/session-bootstrap'
 import { SiteFooter } from '@/components/layout/site-footer'
 import { SiteHeader } from '@/components/layout/site-header'
 import { TopBar } from '@/components/layout/top-bar'
+import { OfferBar } from '@/components/promo/offer-bar'
 import { PromoProductToast } from '@/components/promo/promo-product-toast'
 import { JsonLd } from '@/components/seo/json-ld'
+import { OFFER_BAR_STORAGE_KEY } from '@/lib/promo/offer-bar'
 import { organizationJsonLd, websiteJsonLd } from '@/lib/seo'
 import '@/app/globals.css'
 
@@ -62,13 +65,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}}catch(e){}`
+            __html: `try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.add('dark')}if(sessionStorage.getItem('${OFFER_BAR_STORAGE_KEY}')==='closed'){document.documentElement.classList.add('offer-bar-closed')}}catch(e){}`
           }}
         />
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
         <SessionBootstrap />
         <RouteTracker />
+        <Suspense fallback={null}>
+          <OfferBar />
+        </Suspense>
         <TopBar />
         <SiteHeader />
         <main>{children}</main>
