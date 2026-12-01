@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import type { Route } from 'next'
+import { headers } from 'next/headers'
 import Link from 'next/link'
 
 import { ArrowRight, Sparkles } from 'lucide-react'
@@ -11,7 +12,7 @@ import { getMeaning } from '@/lib/numerology/meanings'
 import { getPersonalResumen } from '@/lib/personales/data'
 import type { PersonalCategoriaKey } from '@/lib/personales/routes'
 import Person from '@/resources/person'
-import { inicioDeAnio } from '@/lib/personales/anio'
+import { hoyParaCalculo, zonaValida } from '@/lib/hoy'
 
 // Landing personalizada: los datos llegan por query desde el botón
 // "Quiero saber más" del home, así que no debe indexarse.
@@ -51,24 +52,23 @@ function normalizeValue(value: number | string | false | null | undefined): numb
   return value
 }
 
-function calcularResultados(nombre: string, nacimiento: string): Resultados | null {
+function calcularResultados(nombre: string, nacimiento: string, hoy: Date): Resultados | null {
   const fullName = sanitizeName(nombre)
   const birthDate = parseDateInput(nacimiento)
   if (!fullName || !birthDate) return null
 
   const [name = '', ...rest] = fullName.split(' ')
   const person = new Person({ name, lastName: rest.join(' '), birthDate })
-  const now = new Date()
 
   return {
     nombrePila: name,
     nacimiento: birthDate,
     personalNumber: normalizeValue(person.calcPersonalNumber()),
     soulNumber: normalizeValue(person.calcSoulNumber()),
-    personalYear: normalizeValue(person.calcPersonalYear(inicioDeAnio(now.getFullYear()))),
-    personalDay: normalizeValue(person.calcPersonalDay(now)),
-    personalWeek: normalizeValue(person.calcPersonalWeek(now)),
-    personalMonth: normalizeValue(person.calcPersonalMonth(now, now))
+    personalYear: normalizeValue(person.calcPersonalYear(hoy)),
+    personalDay: normalizeValue(person.calcPersonalDay(hoy)),
+    personalWeek: normalizeValue(person.calcPersonalWeek(hoy)),
+    personalMonth: normalizeValue(person.calcPersonalMonth(hoy, hoy))
   }
 }
 
@@ -141,8 +141,10 @@ export default async function Page({
   const nombre = typeof searchParams.nombre === 'string' ? searchParams.nombre : ''
   const nacimiento = typeof searchParams.nacimiento === 'string' ? searchParams.nacimiento : ''
 
-  const resultados = calcularResultados(nombre, nacimiento)
-  const anioActual = new Date().getFullYear()
+  // El día de quien consulta, no el del servidor (UTC).
+  const hoy = hoyParaCalculo(zonaValida(headers().get('x-vercel-ip-timezone')))
+  const resultados = calcularResultados(nombre, nacimiento, hoy)
+  const anioActual = hoy.getUTCFullYear()
   if (!resultados) return <SinDatos />
 
   const productos = await getRelatedProducts({ limit: 10 })
