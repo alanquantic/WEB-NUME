@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button'
 import { CountUp } from '@/components/ui/count-up'
 import { Input } from '@/components/ui/input'
 import { trackCalculatorSubmit, useCalculatorView } from '@/lib/analytics/calculator'
+import { hoyParaCalculo } from '@/lib/hoy'
 import { personalPagePath } from '@/lib/personales/routes'
 import Person from '@/resources/person'
 import { useUserDefaults } from '@/stores/user-defaults'
@@ -83,10 +84,10 @@ function MeaningBlocks({ entry }: { entry: MesPersonalEntry }) {
 
 function computeMonth(birthDate: string, monthIndex: number): CalcResult | null {
   try {
-    const now = new Date()
+    const hoy = hoyParaCalculo()
     const person = new Person({ birthDate })
-    const targetMonth = new Date(Date.UTC(now.getFullYear(), monthIndex, 1, 12))
-    const value = person.calcPersonalMonth(targetMonth, now)
+    const targetMonth = new Date(Date.UTC(hoy.getUTCFullYear(), monthIndex, 1, 12))
+    const value = person.calcPersonalMonth(targetMonth, hoy)
     return typeof value === 'number' ? { value, monthIndex } : null
   } catch {
     return null

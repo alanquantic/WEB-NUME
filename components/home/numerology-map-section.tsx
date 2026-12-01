@@ -14,6 +14,7 @@ import Person from '@/resources/person'
 import Pinnacle from '@/resources/pinnacle'
 import { useNumerologyMapStore } from '@/stores/numerology-map-store'
 import { useUserDefaults } from '@/stores/user-defaults'
+import { hoyParaCalculo } from '@/lib/hoy'
 import { inicioDeAnio } from '@/lib/personales/anio'
 
 type ResultCard = {
@@ -211,15 +212,16 @@ function buildCalculationResult(formState: FormState): CalculationResult {
   })
 
   const currentYearDate = inicioDeAnio(new Date().getFullYear())
+  const hoy = hoyParaCalculo()
   const pinnacle = new Pinnacle(formatPinnacleDate(birthDate))
 
   return {
     personalNumber: normalizeValue(person.calcPersonalNumber()),
     soulNumber: normalizeValue(person.calcSoulNumber()),
     personalYear: normalizeValue(person.calcPersonalYear(currentYearDate)),
-    personalDay: normalizeValue(person.calcPersonalDay(new Date())),
-    personalWeek: normalizeValue(person.calcPersonalWeek(new Date())),
-    personalMonth: normalizeValue(person.calcPersonalMonth(new Date(), new Date())),
+    personalDay: normalizeValue(person.calcPersonalDay(hoy)),
+    personalWeek: normalizeValue(person.calcPersonalWeek(hoy)),
+    personalMonth: normalizeValue(person.calcPersonalMonth(hoy, hoy)),
     pinnacleValues: {
       A: normalizeValue(pinnacle.calcKarma()),
       B: normalizeValue(pinnacle.calcPersonalNumber()),

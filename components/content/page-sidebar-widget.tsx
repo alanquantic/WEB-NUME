@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import type { Route } from 'next'
 import Link from 'next/link'
 
+import { hoyParaCalculo } from '@/lib/hoy'
 import { inicioDeAnio } from '@/lib/personales/anio'
 import Person from '@/resources/person'
 import { useUserDefaults } from '@/stores/user-defaults'
@@ -81,17 +82,17 @@ function resolveCalculation(concept: string, person: Person): string {
     case 'personal':
       return normalizeValue(person.calcPersonalNumber())
     case 'stage':
-      return normalizeValue(person.getLifeStage())
+      return normalizeValue(person.getLifeStage(hoyParaCalculo()))
     case 'personality':
       return normalizeValue(person.calcPersonalityNumber())
     case 'year':
       return normalizeValue(person.calcPersonalYear(inicioDeAnio(new Date().getFullYear())))
     case 'month':
-      return normalizeValue(person.calcPersonalMonth(new Date(), new Date()))
+      return normalizeValue(person.calcPersonalMonth(hoyParaCalculo(), hoyParaCalculo()))
     case 'week':
-      return normalizeValue(person.calcPersonalWeek(new Date()))
+      return normalizeValue(person.calcPersonalWeek(hoyParaCalculo()))
     case 'day':
-      return normalizeValue(person.calcPersonalDay(new Date()))
+      return normalizeValue(person.calcPersonalDay(hoyParaCalculo()))
     default:
       return 'Sin resultado'
   }
