@@ -1,0 +1,94 @@
+'use client'
+
+import { fechaLarga, type Fecha } from '@/lib/hoy'
+import { useFechaLocal } from '@/lib/use-fecha-local'
+import Universal from '@/resources/universal'
+
+type CollectiveEnergy = {
+  id: string
+  label: string
+  ariaName: string
+  value: number
+  valueClassName: string
+}
+
+// Mismo destino que el header de la tienda: el significado de la energía universal en Numerathum.
+const UNIVERSAL_ENERGY_URL = 'https://numerathum.numerologia-cotidiana.com/universal'
+
+function getCollectiveEnergy(fecha: Fecha): readonly CollectiveEnergy[] {
+  const universal = new Universal()
+
+  return [
+    {
+      id: 'dia',
+      label: 'Día',
+      ariaName: 'Día universal',
+      value: universal.calcUniversalDay(fecha),
+      valueClassName: 'text-[hsl(var(--accent))]'
+    },
+    {
+      id: 'semana',
+      label: 'Sem',
+      ariaName: 'Semana universal',
+      value: universal.calcCurrentUniversalWeek(fecha),
+      valueClassName: 'text-[hsl(var(--primary))]'
+    },
+    {
+      id: 'mes',
+      label: 'Mes',
+      ariaName: 'Mes universal',
+      value: universal.calcUniversalMonth(fecha),
+      valueClassName: 'text-[hsl(var(--fuchsia))]'
+    }
+  ] as const
+}
+
+/** `fechaInicial`: hoy según la ubicación que ve el servidor. */
+export function EnergiaColectivaBar({ fechaInicial }: { fechaInicial: Fecha }) {
+  const fecha = useFechaLocal(fechaInicial)
+  const collectiveEnergy = getCollectiveEnergy(fecha)
+
+  return (
+    <div className="bg-gradient-brand text-white">
+      <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 px-4 py-3 text-center sm:flex-row sm:justify-between sm:gap-4 sm:px-6 sm:py-2 sm:text-left">
+        <h2 className="text-2xl font-medium tracking-wide text-white/85 sm:text-3xl">
+          <a
+            href={UNIVERSAL_ENERGY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Ver su significado en Numerathum"
+            className="rounded-lg underline-offset-4 outline-none transition-colors hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white"
+          >
+            Energía Colectiva
+          </a>
+        </h2>
+
+        <div
+          data-calculator-slot="energia-colectiva"
+          className="flex items-center gap-2 sm:gap-3"
+        >
+          {collectiveEnergy.map((energy) => (
+            <a
+              key={energy.id}
+              href={UNIVERSAL_ENERGY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Ver su significado en Numerathum"
+              aria-label={`${energy.ariaName} ${energy.value}: ver su significado en Numerathum`}
+              className="group flex flex-col items-center rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-white"
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white font-display text-base font-semibold ring-1 ring-white/40 shadow-[0_8px_18px_hsl(var(--foreground)/0.14)] transition duration-200 group-hover:-translate-y-0.5 group-hover:scale-110 group-hover:ring-2 group-hover:ring-white group-hover:shadow-[0_6px_14px_rgb(0_0_0/0.45)]">
+                <span className={energy.valueClassName}>{energy.value}</span>
+              </span>
+              <span className="mt-0.5 text-[0.6rem] font-semibold uppercase tracking-[0.18em] text-white/70 transition-colors group-hover:text-white">
+                {energy.label}
+              </span>
+            </a>
+          ))}
+        </div>
+
+        <h2 className="text-2xl font-medium text-white/85 sm:text-3xl">{fechaLarga(fecha)}</h2>
+      </div>
+    </div>
+  )
+}

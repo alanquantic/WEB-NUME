@@ -21,7 +21,7 @@ import { personalPagePath, type PersonalCategoriaKey } from '@/lib/personales/ro
 import { addSavedResult } from '@/lib/saved-results'
 import Person from '@/resources/person'
 import { useUserDefaults } from '@/stores/user-defaults'
-import { inicioDeAnio } from '@/lib/personales/anio'
+import { hoyParaCalculo } from '@/lib/hoy'
 
 type MapItem = {
   label: string
@@ -69,7 +69,7 @@ function buildMap(fullName: string, birthDate: string): MapData | null {
 
   try {
     const person = new Person({ birthDate })
-    const now = new Date()
+    const hoy = hoyParaCalculo()
     const expression = calculateExpression(name)
 
     const groups: MapGroup[] = [
@@ -94,16 +94,16 @@ function buildMap(fullName: string, birthDate: string): MapData | null {
         ]
       },
       {
-        title: `Tu momento (${now.getFullYear()})`,
+        title: `Tu momento (${hoy.getUTCFullYear()})`,
         items: [
           mapItem(
             'Año personal',
-            person.calcPersonalYear(inicioDeAnio(now.getFullYear())),
+            person.calcPersonalYear(hoy),
             '/ano-personal',
             'ano-personal'
           ),
-          mapItem('Mes personal', person.calcPersonalMonth(now, now), '/mespersonal', 'mes-personal'),
-          mapItem('Día personal', person.calcPersonalDay(now), '/dia-personal', 'dia-personal')
+          mapItem('Mes personal', person.calcPersonalMonth(hoy, hoy), '/mespersonal', 'mes-personal'),
+          mapItem('Día personal', person.calcPersonalDay(hoy), '/dia-personal', 'dia-personal')
         ]
       }
     ]

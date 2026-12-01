@@ -149,12 +149,11 @@ class Person {
     return false;
   }
 
-  getLifeStage(): number | undefined {
+  getLifeStage(now: Date = new Date()): number | undefined {
     const birthDate = this.getBirthDateOrThrow();
     const yearBirthDate = birthDate.getUTCFullYear();
     const monthBirthDate = birthDate.getUTCMonth() + 1;
     const dayBirthDate = birthDate.getUTCDate();
-    const now = new Date();
 
     const reducedYear = this.reduceNumber(yearBirthDate);
     const reducedMonth = this.reduceNumber(monthBirthDate);

@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { trackCalculatorSubmit, useCalculatorView } from '@/lib/analytics/calculator'
 import type { CalculatorId } from '@/lib/analytics/events'
+import { hoyParaCalculo } from '@/lib/hoy'
 import { aniosVigentes, inicioDeAnio } from '@/lib/personales/anio'
 import { personalPagePath, type PersonalCategoriaKey } from '@/lib/personales/routes'
 import Person from '@/resources/person'
@@ -87,16 +88,16 @@ function formatShortDate(value: string): string {
 function compute(kind: CycleKind, birthDate: string, targetDate: string): number | string | null {
   try {
     const person = new Person({ birthDate })
-    const now = new Date()
-    const target = targetDate ? parseDateUtc(targetDate) : now
+    const hoy = hoyParaCalculo()
+    const target = targetDate ? parseDateUtc(targetDate) : hoy
     let value: number | string | false | undefined
 
     switch (kind) {
       case 'year':
-        value = person.calcPersonalYear(inicioDeAnio(now.getFullYear()))
+        value = person.calcPersonalYear(hoy)
         break
       case 'month':
-        value = person.calcPersonalMonth(now, now)
+        value = person.calcPersonalMonth(hoy, hoy)
         break
       case 'week':
         value = person.calcPersonalWeek(target)
@@ -105,7 +106,7 @@ function compute(kind: CycleKind, birthDate: string, targetDate: string): number
         value = person.calcPersonalDay(target)
         break
       case 'stage':
-        value = person.getLifeStage()
+        value = person.getLifeStage(hoy)
         break
       default:
         value = undefined

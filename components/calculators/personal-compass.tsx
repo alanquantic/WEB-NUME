@@ -8,7 +8,7 @@ import { trackCalculatorSubmit, useCalculatorView } from '@/lib/analytics/calcul
 import { getMeaning } from '@/lib/numerology/meanings'
 import Person from '@/resources/person'
 import { useUserDefaults } from '@/stores/user-defaults'
-import { inicioDeAnio } from '@/lib/personales/anio'
+import { hoyParaCalculo } from '@/lib/hoy'
 
 type CompassItem = {
   label: string
@@ -29,13 +29,13 @@ function compute(birthDate: string): CompassItem[] | null {
   if (!birthDate) return null
   try {
     const person = new Person({ birthDate })
-    const now = new Date()
+    const hoy = hoyParaCalculo()
 
-    const year = toDisplay(person.calcPersonalYear(inicioDeAnio(now.getFullYear())))
-    const month = toDisplay(person.calcPersonalMonth(now, now))
-    const week = toDisplay(person.calcPersonalWeek(now))
-    const day = toDisplay(person.calcPersonalDay(now))
-    const stage = toDisplay(person.getLifeStage())
+    const year = toDisplay(person.calcPersonalYear(hoy))
+    const month = toDisplay(person.calcPersonalMonth(hoy, hoy))
+    const week = toDisplay(person.calcPersonalWeek(hoy))
+    const day = toDisplay(person.calcPersonalDay(hoy))
+    const stage = toDisplay(person.getLifeStage(hoy))
 
     return [
       { label: 'Etapa personal', value: stage, meaning: meaningFor(stage) },
