@@ -10,9 +10,10 @@ import {
   writeConsent,
   type ConsentSettings
 } from '@/lib/analytics'
+import { syncClarityConsent } from '@/lib/analytics/clarity'
 
 // Banner de consentimiento compatible con Consent Mode v2.
-// Guarda la elección en cookie propia y llama a gtag('consent', 'update', ...).
+// Guarda la elección en cookie propia y avisa a Google Analytics y a Clarity.
 export function ConsentBanner() {
   const [visible, setVisible] = useState(false)
 
@@ -29,6 +30,7 @@ export function ConsentBanner() {
   function persist(settings: ConsentSettings) {
     writeConsent(settings)
     updateConsent(settings)
+    syncClarityConsent(settings)
     setVisible(false)
   }
 

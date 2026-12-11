@@ -1,8 +1,6 @@
 'use client'
 
 import { BookmarkCheck, BookmarkPlus } from 'lucide-react'
-import type { Route } from 'next'
-import Link from 'next/link'
 import { startTransition, useEffect, useState } from 'react'
 
 import { SignificadoModal, type ModalTarget } from '@/components/pinaculo/significado-modal'
@@ -545,16 +543,18 @@ export function LifeStagesCalculator({
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <Link
+            {/* Enlace normal, no <Link>: lleva la fecha de nacimiento en la
+                dirección y así abre en una carga nueva, donde Clarity no entra. */}
+            <a
               href={
-                (isDesafios
+                isDesafios
                   ? `/mi-camino-de-vida?nacimiento=${birthDate}`
-                  : `/mis-desafio-de-vida?nacimiento=${birthDate}`) as Route
+                  : `/mis-desafio-de-vida?nacimiento=${birthDate}`
               }
               className="inline-flex items-center rounded-full bg-gradient-brand px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:opacity-95"
             >
               {isDesafios ? 'Conoce tus etapas de vida' : 'Leer más sobre tus desafíos de vida'}
-            </Link>
+            </a>
             <button
               type="button"
               onClick={handleSave}
