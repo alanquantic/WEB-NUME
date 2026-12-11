@@ -72,7 +72,9 @@ export function DashboardShell({
   const resolvedSections: NavSection[] = sections ?? (items ? [{ items }] : [])
 
   return (
+    // Panel con datos de cuentas: Clarity lo graba oculto.
     <div
+      data-clarity-mask="true"
       className={cn(
         'mx-auto grid gap-3 px-3 sm:px-6',
         isContentEditor ? 'py-6 sm:gap-6 sm:py-8' : 'py-10 sm:gap-8',

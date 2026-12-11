@@ -1,7 +1,6 @@
 'use client'
 
 import { Trash2 } from 'lucide-react'
-import type { Route } from 'next'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 
@@ -54,7 +53,8 @@ export function MiCarta() {
 
   return (
     <div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Nombres y fechas de nacimiento: Clarity los graba ocultos. */}
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-clarity-mask="true">
         {items.map((item) => {
           const content = (
             <>
@@ -79,13 +79,15 @@ export function MiCarta() {
               className="flex items-center gap-4 rounded-[1.5rem] border border-border/80 bg-card p-5 shadow-panel"
             >
               {item.href ? (
-                <Link
-                  href={item.href as Route}
+                // Enlace normal, no <Link>: la dirección lleva nombre o fecha de
+                // nacimiento y así abre en una carga nueva, donde Clarity no entra.
+                <a
+                  href={item.href}
                   className="flex min-w-0 flex-1 items-center gap-4 rounded-[1rem] transition hover:opacity-85"
                   aria-label={`Abrir ${item.label} con tus datos guardados`}
                 >
                   {content}
-                </Link>
+                </a>
               ) : (
                 <div className="flex min-w-0 flex-1 items-center gap-4">{content}</div>
               )}

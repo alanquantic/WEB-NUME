@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 
+import { ClarityAnalytics } from '@/components/analytics/clarity'
 import { ConsentBanner } from '@/components/analytics/consent-banner'
 import { GoogleAnalytics } from '@/components/analytics/google-analytics'
 import { RouteTracker } from '@/components/analytics/route-tracker'
@@ -78,6 +79,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteFooter />
         <PromoProductToast />
         <ConsentBanner />
+        <ClarityAnalytics />
       </body>
     </html>
   )
