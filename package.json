@@ -13,6 +13,7 @@
     "seo:articulos": "node --no-warnings scripts/seo/generar-articulos-repetidos.mjs"
   },
   "dependencies": {
+    "@microsoft/clarity": "^1.0.2",
     "@puckeditor/core": "^0.22.0",
     "@types/lodash": "^4.17.24",
     "date-fns": "^4.4.0",

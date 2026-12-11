@@ -37,7 +37,8 @@ export function updateConsent(settings: ConsentSettings) {
 // Parámetros de URL que nunca deben llegar a Analytics: tokens de un solo uso
 // (restablecer contraseña, confirmar correo) y datos personales de las
 // calculadoras (nombre, fecha de nacimiento).
-const SENSITIVE_QUERY_PARAMS = ['token', 'nombre', 'nacimiento', 'name', 'email', 'fecha']
+// Clarity usa la misma lista (lib/analytics/clarity.ts).
+export const SENSITIVE_QUERY_PARAMS = ['token', 'nombre', 'nacimiento', 'name', 'email', 'fecha']
 
 export function stripSensitiveParams(url: string): string {
   const [base, hash] = url.split('#', 2)
