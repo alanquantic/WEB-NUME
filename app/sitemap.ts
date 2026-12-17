@@ -27,6 +27,7 @@ const STATIC_ROUTES = [
   '/semana-personal-ok',
   '/dia-personal',
   '/vibraciones-colectivas',
+  '/anexos-agenda-numerologia',
   '/pinaculo',
   '/significado-los-numeros',
   '/significado-significado-de-letras',
