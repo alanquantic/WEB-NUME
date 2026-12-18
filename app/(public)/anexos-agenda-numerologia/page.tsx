@@ -7,6 +7,13 @@ import { OutboundLink } from '@/components/analytics/outbound-link'
 import { ToolPage } from '@/components/content/tool-page'
 import { YoutubeVideo } from '@/components/content/youtube-video'
 import { YoutubeIcon } from '@/components/ui/icons'
+import anoUniversal from '@/public/images/anexos-agenda/ano-universal-11-2027.png'
+import binomios from '@/public/images/anexos-agenda/binomios-energeticos.png'
+import caminoDeVida from '@/public/images/anexos-agenda/camino-de-vida.png'
+import desafios from '@/public/images/anexos-agenda/desafios-a-superar.png'
+import pinaculo from '@/public/images/anexos-agenda/el-pinaculo.png'
+import numeroDelAlma from '@/public/images/anexos-agenda/numero-del-alma.png'
+import vibracionesDelTiempo from '@/public/images/anexos-agenda/vibraciones-del-tiempo.png'
 import conocePoster from '@/public/images/video-conoce-agenda-2027.webp'
 import tallerPoster from '@/public/images/video-taller-agenda-2027.webp'
 
@@ -52,10 +59,8 @@ type Guia = {
   texto: string
   href: string
   accion: string
-  imagen: string
+  imagen: StaticImageData
 }
-
-const IMAGENES = 'https://cdn.tienda.numerologia-cotidiana.com/webnume/nume-media/paginas-legado'
 
 const SECCIONES: { id: string; titulo: string; descripcion: string; guias: Guia[] }[] = [
   {
@@ -69,7 +74,7 @@ const SECCIONES: { id: string; titulo: string; descripcion: string; guias: Guia[
           'Tu Pináculo personal es el mapa donde podrás descifrar todo el rompecabezas del camino hacia tu destino. Nunca cambiará: será el mismo para toda tu vida, ya que se calcula con tu fecha de nacimiento.',
         href: '/pinaculo',
         accion: 'Calcular mi Pináculo',
-        imagen: `${IMAGENES}/1-58f9dcd5.png`
+        imagen: pinaculo
       },
       {
         titulo: 'Las 4 Etapas de Vida',
@@ -77,7 +82,7 @@ const SECCIONES: { id: string; titulo: string; descripcion: string; guias: Guia[
           'El viaje del alma a través de tu fecha de nacimiento determina las 4 grandes lecciones que tendrás que conquistar a lo largo de tu vida para lograr tu propósito o misión.',
         href: '/mi-camino-de-vida',
         accion: 'Ver mi Camino de Vida',
-        imagen: `${IMAGENES}/2-91900214.png`
+        imagen: caminoDeVida
       },
       {
         titulo: 'Desafíos a superar',
@@ -85,7 +90,7 @@ const SECCIONES: { id: string; titulo: string; descripcion: string; guias: Guia[
           'La parte inferior del Pináculo establece los retos que tendrás que superar para tu evolución. Sus números te alertan acerca de tus áreas de oportunidad y tus puntos débiles.',
         href: '/el-pinaculo-y-tus-desafios-a-superar',
         accion: 'Conocer mis desafíos',
-        imagen: `${IMAGENES}/3-00f7e51b.png`
+        imagen: desafios
       },
       {
         titulo: 'Número del Alma',
@@ -93,7 +98,7 @@ const SECCIONES: { id: string; titulo: string; descripcion: string; guias: Guia[
           '¿Qué es lo que tu alma vino a hacer al mundo en esta encarnación? ¿Cuál es tu propósito de vida? La respuesta está en la suma de las vocales de tu nombre completo.',
         href: '/significado-numero-del-alma',
         accion: 'Descubrir mi Número del Alma',
-        imagen: `${IMAGENES}/17-511a0e0e.png`
+        imagen: numeroDelAlma
       }
     ]
   },
@@ -108,7 +113,7 @@ const SECCIONES: { id: string; titulo: string; descripcion: string; guias: Guia[
           'Hay años que nos impulsan a actuar y otros que nos invitan a mirar más allá de lo evidente. 2027, Año Universal 11, nos propone despertar a una forma diferente de comprender la vida.',
         href: '/2027-ano-universal-11',
         accion: 'Leer sobre el Año 11',
-        imagen: '/images/anexos-agenda-ano-universal-11-2027.webp'
+        imagen: anoUniversal
       },
       {
         titulo: 'Energías de Tiempo',
@@ -116,7 +121,7 @@ const SECCIONES: { id: string; titulo: string; descripcion: string; guias: Guia[
           'La Numerología divide el tiempo en distintos períodos e intervalos, en los cuales se generan vibraciones energéticas que influyen en nuestro desarrollo personal y crecimiento espiritual.',
         href: '/la-brujula-numerologica',
         accion: 'Ver significados',
-        imagen: `${IMAGENES}/7-acfe9d27.png`
+        imagen: vibracionesDelTiempo
       },
       {
         titulo: 'Binomios Energéticos',
@@ -124,7 +129,7 @@ const SECCIONES: { id: string; titulo: string; descripcion: string; guias: Guia[
           'Es la combinación de dos energías numéricas en vibración de tiempo que se fusionan para darnos información más específica acerca de un tema.',
         href: '/binomios-numerologicos',
         accion: 'Consultar los binomios',
-        imagen: `${IMAGENES}/4-17071dbc.png`
+        imagen: binomios
       }
     ]
   }
@@ -208,8 +213,6 @@ function GuiaCard({ guia }: { guia: Guia }) {
         <Image
           src={guia.imagen}
           alt=""
-          width={500}
-          height={300}
           sizes="(min-width: 1024px) 476px, (min-width: 640px) 50vw, 100vw"
           className="aspect-[5/3] w-full object-cover transition duration-500 group-hover:scale-105 motion-reduce:transform-none"
         />
