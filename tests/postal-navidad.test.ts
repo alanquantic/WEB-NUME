@@ -4,7 +4,7 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import { inicioDeAnio } from '@/lib/personales/anio'
-import { paginaPostal, POSTAL_PATH } from '@/lib/postal-navidad/pagina'
+import { paginaPostal, POSTAL_PATH, TARJETA_REGALO_SLUG } from '@/lib/postal-navidad/pagina'
 import Person from '@/resources/person'
 
 // La postal corre en el navegador como un archivo suelto. Aquí se leen de ese
@@ -86,11 +86,13 @@ describe('página de la postal de Navidad', () => {
     expect(guion).not.toMatch(/MUESTRA|SIN VALOR COMERCIAL/)
   })
 
-  it('no ofrece comprar la tarjeta de regalo mientras la tienda no la venda', () => {
-    expect(html).toContain('data-regalo=""')
-    expect(paginaPostal({ regaloSlug: 'tarjeta-de-regalo-agenda-2027' })).toContain(
-      'data-regalo="tarjeta-de-regalo-agenda-2027"'
-    )
+  it('ofrece la tarjeta de regalo de la tienda, y se puede apagar', () => {
+    expect(TARJETA_REGALO_SLUG).toBe('tarjeta-de-regalo-agenda-2027')
+    expect(html).toContain('data-regalo="tarjeta-de-regalo-agenda-2027"')
+    expect(paginaPostal({ regaloSlug: '' })).toContain('data-regalo=""')
+    // El enlace a la ficha se arma en el navegador con ese slug y solo para quien crea la postal.
+    expect(guion).toContain("const REGALO=root.regalo?TIENDA+'/productos/'+root.regalo+'?'+UTM:'';")
+    expect(guion).toContain("REGALO&&!gift()&&!received?lnk(REGALO,'Regalarla a distancia con mi postal'")
   })
 
   it('no deja pasar código en los valores que recibe', () => {
