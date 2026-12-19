@@ -9,9 +9,9 @@ import { ESTILOS_POSTAL } from './estilos'
 
 export const POSTAL_PATH = '/postal-de-navidad/'
 
-// Slug de la ficha de la tarjeta de regalo en la tienda. Mientras esté vacío,
-// la postal no ofrece comprarla (sí abre y canjea las que ya existan).
-export const TARJETA_REGALO_SLUG = ''
+// Slug de la ficha de la tarjeta de regalo en la tienda. Vacío, la postal no
+// ofrece comprarla (sí abre y canjea las que ya existan).
+export const TARJETA_REGALO_SLUG = 'tarjeta-de-regalo-agenda-2027'
 
 const TITULO = 'Postal de Navidad con un deseo para 2027 · Numerología Cotidiana'
 const DESCRIPCION =
