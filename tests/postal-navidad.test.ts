@@ -1,0 +1,105 @@
+import { readFileSync } from 'node:fs'
+import path from 'node:path'
+
+import { describe, expect, it } from 'vitest'
+
+import { inicioDeAnio } from '@/lib/personales/anio'
+import { paginaPostal, POSTAL_PATH } from '@/lib/postal-navidad/pagina'
+import Person from '@/resources/person'
+
+// La postal corre en el navegador como un archivo suelto. Aquí se leen de ese
+// mismo archivo las tablas y la fórmula, para comprobar lo que de verdad se publica.
+const guion = readFileSync(path.join(process.cwd(), 'public/postal-de-navidad/postal.js'), 'utf8')
+
+function trozo(patron: RegExp): string {
+  const hallado = guion.match(patron)
+  if (!hallado) throw new Error(`No se encontró ${patron} en postal.js`)
+  return hallado[0]
+}
+
+const { wishes, personal, yearNumber } = new Function(
+  [
+    trozo(/^const wishes=\[[\s\S]*?^\];/m),
+    trozo(/^const personal=\[[\s\S]*?^\];/m),
+    trozo(/^const daysIn=.*$/m),
+    trozo(/^function yearNumber\(day,month\)\{[\s\S]*?^\}/m),
+    'return { wishes, personal, yearNumber }'
+  ].join('\n')
+)() as {
+  wishes: [number, string, string][]
+  personal: [number, number, string, string][]
+  yearNumber: (day: number, month: number) => number | null
+}
+
+const DIAS_POR_MES = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+
+describe('Año Personal en la postal de Navidad', () => {
+  it('coincide con la calculadora del sitio en los 366 cumpleaños', () => {
+    const distintos: string[] = []
+    DIAS_POR_MES.forEach((total, m) => {
+      for (let d = 1; d <= total; d++) {
+        const fecha = `1992-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`
+        const sitio = new Person({ birthDate: fecha }).calcPersonalYear(inicioDeAnio(2027))
+        const postal = yearNumber(d, m + 1)
+        if (sitio !== postal) distintos.push(`${fecha}: sitio ${sitio}, postal ${postal}`)
+      }
+    })
+    expect(distintos).toEqual([])
+  })
+
+  it('tiene deseo y página de enero para cada Año Personal posible', () => {
+    const posibles = new Set<number>()
+    DIAS_POR_MES.forEach((total, m) => {
+      for (let d = 1; d <= total; d++) posibles.add(yearNumber(d, m + 1) as number)
+    })
+    for (const anio of posibles) {
+      expect(personal.some((p) => p[0] === anio), `falta el texto del Año Personal ${anio}`).toBe(true)
+      expect(wishes.some((w) => w[0] === anio), `falta el deseo del número ${anio}`).toBe(true)
+    }
+  })
+
+  it('rechaza fechas que no existen', () => {
+    expect(yearNumber(30, 2)).toBeNull()
+    expect(yearNumber(31, 4)).toBeNull()
+    expect(yearNumber(0, 5)).toBeNull()
+    expect(yearNumber(29, 2)).not.toBeNull()
+  })
+
+  it('usa el mes personal de enero que da la calculadora del sitio', () => {
+    // Mes personal = Año Personal + mes, reducido. Enero suma 1.
+    const reducir = (n: number) => {
+      while (n > 9 && n !== 11 && n !== 22) n = String(n).split('').reduce((a, b) => a + Number(b), 0)
+      return n
+    }
+    for (const [anio, enero] of personal) expect(enero, `enero del Año Personal ${anio}`).toBe(reducir(anio + 1))
+  })
+})
+
+describe('página de la postal de Navidad', () => {
+  const html = paginaPostal({ gaId: 'G-PRUEBA123' })
+
+  it('se presenta con su dirección y sin restos del prototipo', () => {
+    expect(POSTAL_PATH).toBe('/postal-de-navidad/')
+    expect(html).toContain('<link rel="canonical" href="https://www.numerologia-cotidiana.com/postal-de-navidad/">')
+    expect(html).toContain('data-ga="G-PRUEBA123"')
+    expect(html).not.toMatch(/MUESTRA|SIN VALOR COMERCIAL|demo|Cómo probar/i)
+    expect(guion).not.toMatch(/MUESTRA|SIN VALOR COMERCIAL/)
+  })
+
+  it('no ofrece comprar la tarjeta de regalo mientras la tienda no la venda', () => {
+    expect(html).toContain('data-regalo=""')
+    expect(paginaPostal({ regaloSlug: 'tarjeta-de-regalo-agenda-2027' })).toContain(
+      'data-regalo="tarjeta-de-regalo-agenda-2027"'
+    )
+  })
+
+  it('no deja pasar código en los valores que recibe', () => {
+    const raro = paginaPostal({ gaId: '"><script>alert(1)</script>' })
+    expect(raro).not.toContain('<script>alert(1)</script>')
+  })
+
+  it('no escribe precios: se leen en la tienda', () => {
+    expect(html).not.toMatch(/\$\s?\d/)
+    expect(guion).not.toMatch(/\$\s?\d{3}/)
+  })
+})
