@@ -50,6 +50,7 @@ const STATIC_ROUTES = [
   '/categorias',
   '/directorio',
   '/membresias',
+  '/postal-de-navidad',
   '/paginas/aviso-de-privacidad'
 ]
 
