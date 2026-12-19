@@ -61,6 +61,22 @@ describe('barra de ofertas', () => {
     expect(currentOffers(offers.slice(0, 2), NOW)?.endsAt).toBe(Date.parse(END))
   })
 
+  it('gana la oferta que vence primero aunque otra tenga más productos', () => {
+    const later = '2027-01-01T06:00:00.000Z'
+    const offers = [
+      offer({ id: 'p1', sale_ends_at: later }),
+      offer({ id: 'p2', sale_ends_at: later }),
+      offer({ id: 'p3', sale_ends_at: later }),
+      offer({ id: 'agenda' }),
+      offer({ id: 'tarjeta' })
+    ]
+    const group = currentOffers(offers, NOW)
+    expect(group?.endsAt).toBe(Date.parse(END))
+    expect(group?.offers.map(({ id }) => id)).toEqual(['agenda', 'tarjeta'])
+    // La lista que llega de la tienda no se modifica.
+    expect(offers).toHaveLength(5)
+  })
+
   it('cuenta regresiva', () => {
     expect(formatTimeLeft(timeLeft(Date.parse(END), NOW))).toBe('10:30:00')
     expect(formatTimeLeft(timeLeft(NOW + 1, NOW))).toBe('00:00:01')
