@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { formatPrice, promoProductTypeLabel, type PromoProduct } from '@/lib/api/promo-products'
 import { apiRoute } from '@/lib/api/route-url'
 import { hidesPromotions } from '@/lib/promo/hidden-routes'
+import { pickToastProduct, TOAST_SESSION_KEY } from '@/lib/promo/toast-pick'
 import { safeHref } from '@/lib/safe-url'
 import { cn } from '@/lib/utils'
 
@@ -52,6 +53,22 @@ function readDismissals(): number {
   }
 }
 
+function readSessionFlag(): boolean {
+  try {
+    return sessionStorage.getItem(TOAST_SESSION_KEY) === '1'
+  } catch {
+    return false
+  }
+}
+
+function writeSessionFlag() {
+  try {
+    sessionStorage.setItem(TOAST_SESSION_KEY, '1')
+  } catch {
+    // Sin sessionStorage, cada página abre con algo en oferta.
+  }
+}
+
 function writeDismissals(value: number) {
   try {
     sessionStorage.setItem(DISMISS_KEY, String(value))
@@ -94,11 +111,9 @@ export function PromoProductToast() {
       const barOn = offerBarIsOn()
       if (barOn && isSmallScreen()) return
       scheduleRef.current = setTimeout(() => {
-        const pool =
-          products.length > 1
-            ? products.filter((product) => product.id !== lastIdRef.current)
-            : products
-        const next = pool[Math.floor(Math.random() * pool.length)]
+        const next = pickToastProduct(products, lastIdRef.current, !readSessionFlag())
+        if (!next) return
+        writeSessionFlag()
         lastIdRef.current = next.id
         setCurrent(next)
         setVisible(true)

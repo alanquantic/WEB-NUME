@@ -39,23 +39,17 @@ export function parseOffers(value: unknown): StoreOffer[] {
 
 /**
  * Ofertas vigentes que terminan a la misma hora: el reloj es uno solo y debe
- * valer para todo lo que se ve. Si hay varias horas gana el grupo más grande;
- * en empate, el que termina antes.
+ * valer para todo lo que se ve. Si hay varias horas gana la que termina antes:
+ * es la que más apura, y así lo que vence primero no lo tapa otra oferta más
+ * larga que venda más piezas. Al vencer, la barra pasa sola al siguiente grupo.
  */
 export function currentOffers(offers: readonly StoreOffer[], now: number): OfferGroup | null {
-  const groups = new Map<number, StoreOffer[]>()
+  let best: OfferGroup | null = null
   for (const offer of offers) {
     const endsAt = Date.parse(offer.sale_ends_at)
     if (endsAt <= now) continue
-    groups.set(endsAt, [...(groups.get(endsAt) ?? []), offer])
-  }
-  let best: OfferGroup | null = null
-  for (const [endsAt, group] of groups) {
-    const wins =
-      !best ||
-      group.length > best.offers.length ||
-      (group.length === best.offers.length && endsAt < best.endsAt)
-    if (wins) best = { endsAt, offers: group }
+    if (!best || endsAt < best.endsAt) best = { endsAt, offers: [offer] }
+    else if (endsAt === best.endsAt) best.offers.push(offer)
   }
   return best
 }
