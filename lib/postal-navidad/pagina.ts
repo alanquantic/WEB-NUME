@@ -2,6 +2,7 @@ import { CONSENT_VERSION } from '@/lib/analytics/consent'
 import { SITE } from '@/lib/seo'
 
 import { ESTILOS_POSTAL } from './estilos'
+import type { OfertaAgenda } from './oferta'
 
 // Postal de Navidad: una página suelta, sin el encabezado ni el pie del sitio,
 // pensada para abrirse desde una historia de Instagram o un mensaje.
@@ -20,15 +21,21 @@ const DESCRIPCION =
 const esc = (value: string) =>
   value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] ?? c)
 
-export function paginaPostal(opciones: { gaId?: string; regaloSlug?: string } = {}): string {
+export function paginaPostal(
+  opciones: { gaId?: string; regaloSlug?: string; oferta?: OfertaAgenda | null } = {}
+): string {
   const gaId = opciones.gaId ?? ''
   const regalo = opciones.regaloSlug ?? TARJETA_REGALO_SLUG
+  // Precio vigente de la agenda, tal como lo da la tienda. Sin oferta, no hay atributos.
+  const oferta = opciones.oferta
+    ? ` data-oferta-precio="${esc(opciones.oferta.precio)}" data-oferta-antes="${esc(opciones.oferta.antes)}" data-oferta-fin="${esc(opciones.oferta.fin)}"`
+    : ''
   const url = `${SITE.url}${POSTAL_PATH}`
   const agenda =
     'https://tienda.numerologia-cotidiana.com/productos/agenda-numerologica-2027?utm_source=postal-navidad&utm_medium=referral&utm_campaign=navidad-2026'
 
   return `<!DOCTYPE html>
-<html lang="es-MX" data-ga="${esc(gaId)}" data-consent="${CONSENT_VERSION}" data-regalo="${esc(regalo)}">
+<html lang="es-MX" data-ga="${esc(gaId)}" data-consent="${CONSENT_VERSION}" data-regalo="${esc(regalo)}"${oferta}>
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(TITULO)}</title>
 <meta name="description" content="${esc(DESCRIPCION)}">

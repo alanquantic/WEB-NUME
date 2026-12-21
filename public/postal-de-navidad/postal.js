@@ -1,5 +1,7 @@
 // Postal de Navidad · Numerología Cotidiana
 // Dibujo y animación de la postal (lienzo 1000×1250; historia 1080×1920).
+// Dirección corta que se imprime en la postal (redirige a /postal-de-navidad/).
+const DIRECCION_CORTA='numerologia-cotidiana.com/postal';
 function cielo(canvas,tall=false){
  const ctx=canvas.getContext("2d"),W=1000,H=1250,PI=Math.PI,TAU=2*PI;
  const scale=tall?1.08:1,pad=tall?(1920/scale-H)/2:0;
@@ -118,7 +120,9 @@ function cielo(canvas,tall=false){
   }
   pen.strokeStyle='#f6d098b8';pen.lineWidth=2;pen.strokeRect(28,28-pad,944,1194+2*pad);pen.lineWidth=1;pen.strokeRect(37,37-pad,926,1176+2*pad);
   for(let x of [37,963])for(let y of [37-pad,1213+pad])celestial(x,y,15,p[9]);
-  text('NUMEROLOGÍA COTIDIANA',500,1190,22,sans,p[9],'600',801,5.2);
+  text('NUMEROLOGÍA COTIDIANA',500,1168,22,sans,p[9],'600',801,5.2);
+  // Para quien ve la postal en una historia o un chat: dónde hacer la suya.
+  text('Crea la tuya en '+DIRECCION_CORTA,500,1200,18,sans,'#fff3dc','500',801,.6);
   for(let i=0;i<21500;i++){let x=rnd()*W,y=rnd()*(H+pad*2)-pad;rec(x,y,1.3,1.3,i%2?'#fff9f512':'#00000014')}
  }
  function message(){
@@ -327,6 +331,18 @@ const fresh=()=>({theme:0,method:'wish',manual:0,day:0,month:0,from:'Ana',to:'So
 let d=fresh(),page='',code='',received=null;
 const gift=()=>!!code;
 
+// ── Precio de la agenda ──
+// Lo escribe la página con el precio vigente de la tienda (data-oferta-*). Se ve
+// solo mientras la oferta siga vigente en este reloj y nunca con una tarjeta de
+// regalo, porque esa agenda ya está pagada.
+const pesos=v=>{const n=Number(v);return new Intl.NumberFormat('es-MX',{style:'currency',currency:'MXN',minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2}).format(n)};
+function oferta(){
+ const fin=Date.parse(root.ofertaFin||''),precio=Number(root.ofertaPrecio),antes=Number(root.ofertaAntes);
+ if(gift()||!(fin>Date.now())||!(precio>0)||!(antes>precio))return '';
+ const dia=new Intl.DateTimeFormat('es-MX',{timeZone:'America/Mexico_City',day:'numeric',month:'long'}).format(new Date(fin-1));
+ return `<p class="oferta"><b>${pesos(precio)}</b> <s>${pesos(antes)}</s><span>Precio especial hasta el ${safe(dia)}</span></p>`
+}
+
 // ── Medición ──
 // Igual que el resto del sitio: Google Analytics arranca sin cookies y solo las usa
 // si la persona ya aceptó el aviso de cookies en numerologia-cotidiana.com.
@@ -440,12 +456,12 @@ function agendaPanel(y,receive){
  const desc=y?(receive?'Tu Año Personal ':'Año Personal ')+y+'  ·  Enero es mes '+action[1]:'Un año, doce intenciones';
  return `<section class="agenda"><div class="eyebrow">${desc}</div><h3>${y?'Tu primera página de enero':'¿Cómo te acompaña la agenda?'}</h3>
  <p>${y?action[3]:'Cada mes tiene una energía distinta. Consulta el horóscopo de tu Año Personal, elige una intención y reserva un día para llevarla a cabo.'}</p>
- <div class="sample"><img alt="Portadas morada y amarilla" src="/postal-de-navidad/agenda-portadas.jpg" width="350" height="438" loading="lazy" decoding="async"><div><b>Agenda Numerológica 2027</b><p>${y?'Sigue tu Año Personal mes a mes, revisa la energía de cada semana y descubre el mensaje de cada día.':'Del horóscopo mensual a tu plan de la semana, con un mensaje para cada día.'}</p><button type="button" class="link" data-act="agenda">Ver la agenda por dentro →</button></div></div></section>`
+ <div class="sample"><img alt="Portadas morada y amarilla" src="/postal-de-navidad/agenda-portadas.jpg" width="350" height="438" loading="lazy" decoding="async"><div><b>Agenda Numerológica 2027</b><p>${y?'Sigue tu Año Personal mes a mes, revisa la energía de cada semana y descubre el mensaje de cada día.':'Del horóscopo mensual a tu plan de la semana, con un mensaje para cada día.'}</p>${oferta()}<button type="button" class="link" data-act="agenda">Ver la agenda por dentro →</button></div></div></section>`
 }
 const lnk=(href,txt,style,dest)=>`<a class="${style}" href="${safe(href)}" target="_blank" rel="noopener" data-dest="${dest}">${txt}</a>`;
 function agendaDetail(){
  modal(hdr('Numerología Cotidiana','Agenda Numerológica 2027')+
- `<img class="inside" src="/postal-de-navidad/agenda-interior.jpg" width="700" height="875" alt="Vista de la Agenda Numerológica 2027"><p>Empieza por el horóscopo de tu Año Personal. Al inicio de cada mes, consulta el Pináculo Mensual y elige una intención para escribirla en tu planeador.</p><p>Al organizar tus días, revisa la energía de la semana y deja espacio para el mensaje diario.</p>`+
+ `<img class="inside" src="/postal-de-navidad/agenda-interior.jpg" width="700" height="875" alt="Vista de la Agenda Numerológica 2027"><p>Empieza por el horóscopo de tu Año Personal. Al inicio de cada mes, consulta el Pináculo Mensual y elige una intención para escribirla en tu planeador.</p><p>Al organizar tus días, revisa la energía de la semana y deja espacio para el mensaje diario.</p>`+oferta()+
  (gift()&&received?btn('redeem','Elegir mi agenda →'):lnk(AGENDA,'Ver la agenda en la tienda →','primary','agenda'))+
  (REGALO&&!gift()&&!received?lnk(REGALO,'Regalarla a distancia con mi postal','secondary','regalo'):'')+btn('close','Volver a la tarjeta','secondary'))
 }
