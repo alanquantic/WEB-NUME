@@ -57,7 +57,15 @@ const nextConfig = {
       { source: '/anopersonalnumbers/', destination: '/ano-personal/', permanent: false },
       // Dirección corta para historias, la bio y WhatsApp; va impresa en la postal.
       // Temporal (307): cada temporada puede llevar a su propia postal.
-      { source: '/postal/', destination: '/postal-de-navidad/', permanent: false }
+      { source: '/postal/', destination: '/postal-de-navidad/', permanent: false },
+      // Dirección corta de la prueba de 5 días de Numerathum (historias, bio y
+      // WhatsApp); abre el registro con el código ya escrito. Temporal (307):
+      // el código de invitación cambia por campaña.
+      {
+        source: '/5dias/',
+        destination: 'https://numerathum.numerologia-cotidiana.com/trial?code=NUME5',
+        permanent: false
+      }
     ]
   },
   async rewrites() {
