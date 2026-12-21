@@ -54,7 +54,10 @@ const nextConfig = {
         destination: '/ano-personal-:numero-para-2026/',
         permanent: false
       },
-      { source: '/anopersonalnumbers/', destination: '/ano-personal/', permanent: false }
+      { source: '/anopersonalnumbers/', destination: '/ano-personal/', permanent: false },
+      // Dirección corta para historias, la bio y WhatsApp; va impresa en la postal.
+      // Temporal (307): cada temporada puede llevar a su propia postal.
+      { source: '/postal/', destination: '/postal-de-navidad/', permanent: false }
     ]
   },
   async rewrites() {

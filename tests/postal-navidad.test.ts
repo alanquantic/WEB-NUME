@@ -4,6 +4,7 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import { inicioDeAnio } from '@/lib/personales/anio'
+import { AGENDA_2027_PRODUCT_ID, leerOferta } from '@/lib/postal-navidad/oferta'
 import { paginaPostal, POSTAL_PATH, TARJETA_REGALO_SLUG } from '@/lib/postal-navidad/pagina'
 import Person from '@/resources/person'
 
@@ -103,5 +104,50 @@ describe('página de la postal de Navidad', () => {
   it('no escribe precios: se leen en la tienda', () => {
     expect(html).not.toMatch(/\$\s?\d/)
     expect(guion).not.toMatch(/\$\s?\d{3}/)
+  })
+})
+
+describe('precio de la agenda en la postal', () => {
+  const ahora = new Date('2026-12-21T18:00:00Z')
+  const fila = {
+    id: AGENDA_2027_PRODUCT_ID,
+    price: '777.00',
+    regular_price: '999.00',
+    on_sale: true,
+    sale_ends_at: '2026-12-26T06:00:00.000Z'
+  }
+
+  it('toma la oferta vigente que da la tienda', () => {
+    expect(leerOferta([fila], ahora)).toEqual({ precio: '777.00', antes: '999.00', fin: '2026-12-26T06:00:00.000Z' })
+  })
+
+  it('no muestra precio sin oferta, con la oferta vencida o con datos raros', () => {
+    expect(leerOferta([{ ...fila, on_sale: false }], ahora)).toBeNull()
+    expect(leerOferta([fila], new Date('2026-12-26T06:00:00Z'))).toBeNull()
+    expect(leerOferta([{ ...fila, price: '999.00' }], ahora)).toBeNull()
+    expect(leerOferta([{ ...fila, price: '<b>1</b>' }], ahora)).toBeNull()
+    expect(leerOferta([{ ...fila, sale_ends_at: null }], ahora)).toBeNull()
+    expect(leerOferta([{ ...fila, id: 'otro' }], ahora)).toBeNull()
+    expect(leerOferta(null, ahora)).toBeNull()
+  })
+
+  it('lo pasa a la página solo cuando hay oferta', () => {
+    const con = paginaPostal({ oferta: { precio: '777.00', antes: '999.00', fin: '2026-12-26T06:00:00.000Z' } })
+    expect(con).toContain('data-oferta-precio="777.00" data-oferta-antes="999.00" data-oferta-fin="2026-12-26T06:00:00.000Z"')
+    expect(paginaPostal({ oferta: null })).not.toContain('data-oferta')
+    expect(paginaPostal()).not.toContain('data-oferta')
+  })
+
+  it('la postal lo oculta al vencer y con una tarjeta de regalo', () => {
+    expect(guion).toContain("if(gift()||!(fin>Date.now())||!(precio>0)||!(antes>precio))return '';")
+    expect(guion).toContain("timeZone:'America/Mexico_City'")
+  })
+})
+
+describe('dirección corta de la postal', () => {
+  it('la que va impresa en la postal existe y lleva a la postal', () => {
+    expect(guion).toContain("const DIRECCION_CORTA='numerologia-cotidiana.com/postal';")
+    const config = readFileSync(path.join(process.cwd(), 'next.config.mjs'), 'utf8')
+    expect(config).toContain(`{ source: '/postal/', destination: '${POSTAL_PATH}', permanent: false }`)
   })
 })
